@@ -1,0 +1,167 @@
+import NetInfo from '@react-native-community/netinfo'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { randomUUID } from 'expo-crypto'
+import { useEffect, useMemo } from 'react'
+import { Alert, AppState } from 'react-native'
+import { read, write } from './kv'
+import { sb, Data, Task, iso, isRegular, dayId, taskDays, nextOn, occurs } from './lib'
+
+type Table = keyof Data
+type Op = { t: Table; kind: 'add' | 'edit' | 'editMany' | 'remove' | 'removeMany'; id: string; row?: any }
+const empty: Data = { lists: [], task_groups: [], tasks: [], subtasks: [] }
+
+function apply(d: Data, { t, kind, id, row }: Op): Data {
+  const rows = d[t] as any[]
+  if (kind === 'editMany') return { ...d, [t]: rows.map(r => row.ids.includes(r.id) ? { ...r, ...row.set } : r) }
+  if (kind === 'removeMany') return { ...d, [t]: rows.filter(r => !row.ids.includes(r.id)) }
+  if (kind === 'add') return { ...d, [t]: [...rows.filter(r => r.id !== id), row] }
+  if (kind === 'edit') return { ...d, [t]: rows.map(r => r.id === id ? { ...r, ...row } : r) }
+  return { ...d, [t]: rows.filter(r => r.id !== id) }
+}
+// hides trashed items; tasks of a trashed group show as ungrouped until it is restored
+function visible(d: Data): Data {
+  const lists = d.lists.filter(l => !l.deleted_at), L = new Set(lists.map(l => l.id))
+  const task_groups = d.task_groups.filter(g => !g.deleted_at && L.has(g.list_id)), G = new Set(task_groups.map(g => g.id))
+  const tasks = d.tasks.filter(t => !t.deleted_at && L.has(t.list_id)).map(t => t.group_id && !G.has(t.group_id) ? { ...t, group_id: null } : t)
+  const T = new Set(tasks.map(t => t.id))
+  return { lists, task_groups, tasks, subtasks: d.subtasks.filter(x => T.has(x.task_id)) }
+}
+
+let flushing = false
+// columns added by the desktop app's 006_features.sql
+const NEW_COLUMNS = ['notes', 'priority', 'tags', 'done_dates']
+const withDay = (days: string[] | null | undefined, day: string) => [...new Set([...(days ?? []), day])].sort()
+
+export function useData(uid: string) {
+  const qc = useQueryClient()
+  const CACHE = 'cache:' + uid, BOX = 'outbox:' + uid, key = ['data', uid]
+  const pending = () => read<Op[]>(BOX, [])
+  const SCHEMA = 'schema6:' + uid
+  const upgraded = () => read<string>(SCHEMA, '') === '1'
+  async function checkSchema() {
+    if (upgraded()) return
+    const { error } = await sb.from('tasks').select(NEW_COLUMNS.join(',')).limit(1)
+    if (!error) write(SCHEMA, '1')
+    else if (error.code === '42703') write(SCHEMA, '0')
+  }
+
+  // send queued changes in order; stop (and keep them) while offline
+  async function flush() {
+    if (flushing) return
+    flushing = true
+    let sent = false
+    try {
+      if ((await NetInfo.fetch()).isConnected === false) return
+      while (pending().length) {
+        const op = pending()[0], q = sb.from(op.t)
+        const res = op.kind === 'add' ? await q.upsert(op.row) : op.kind === 'edit' ? await q.update(op.row).eq('id', op.id) : op.kind === 'editMany' ? await q.update(op.row.set).in('id', op.row.ids) : op.kind === 'removeMany' ? await q.delete().in('id', op.row.ids) : await q.delete().eq('id', op.id)
+        if (res.error && (res.status === 0 || res.status >= 500)) break
+        if (res.error) Alert.alert('Personal Task Manager', 'Could not save: ' + res.error.message)
+        write(BOX, pending().slice(1))
+        sent = true
+      }
+    } finally { flushing = false }
+    if (sent) qc.invalidateQueries({ queryKey: key })
+  }
+
+  const q = useQuery({
+    queryKey: key, networkMode: 'always', retry: false, refetchInterval: 30000,
+    queryFn: async () => {
+      const names: Table[] = ['lists', 'task_groups', 'tasks', 'subtasks']
+      const load = () => Promise.all(names.map(n => sb.from(n).select('*').order('position')))
+      let res = await load()
+      const failed = res.find(r => r.error)
+      if (failed) {
+        const cached = read<Data | null>(CACHE, null)
+        if (failed.status === 0 && cached) return pending().reduce(apply, cached)
+        throw failed.error
+      }
+      if (!res[0].data!.some((l: any) => l.is_my_day)) {
+        await sb.from('lists').insert({ name: 'My Day', is_my_day: true, position: -1 })
+        res = await load()
+      }
+      await checkSchema()
+      const data = Object.fromEntries(names.map((n, i) => [n, res[i].data])) as unknown as Data
+      return pending().reduce(apply, data)
+    },
+  })
+
+  useEffect(() => { if (q.data) write(CACHE, q.data) }, [q.data])
+  useEffect(() => {
+    flush()
+    const t = setInterval(flush, 15000)
+    const net = NetInfo.addEventListener(s => { if (s.isConnected) flush() })
+    const app = AppState.addEventListener('change', s => { if (s === 'active') flush().then(() => q.refetch()) })
+    return () => { clearInterval(t); net(); app.remove() }
+  }, [uid])
+
+  function run(op: Op) {
+    // without the new columns the database would reject the whole change
+    if (op.t === 'tasks' && (op.kind === 'add' || op.kind === 'edit') && !upgraded()) {
+      const row = Object.fromEntries(Object.entries(op.row).filter(([k]) => !NEW_COLUMNS.includes(k)))
+      if (!Object.keys(row).length) return
+      op = { ...op, row }
+    }
+    qc.cancelQueries({ queryKey: key })
+    qc.setQueryData<Data>(key, d => apply(d ?? empty, op))
+    write(BOX, [...pending(), op])
+    flush()
+  }
+  const add = (t: Table, row: any) => {
+    const full = { id: randomUUID(), position: Date.now(), ...row }
+    run({ t, kind: 'add', id: full.id, row: full })
+    return full.id as string
+  }
+  const edit = (t: Table, id: string, row: any) => run({ t, kind: 'edit', id, row })
+  const remove = (t: Table, id: string) => t === 'subtasks' ? run({ t, kind: 'remove', id }) : edit(t, id, { deleted_at: new Date().toISOString() })
+  // sent in batches so the request URL stays short
+  const trashMany = (t: Table, ids: string[]) => { for (let i = 0; i < ids.length; i += 100) run({ t, kind: 'editMany', id: '', row: { ids: ids.slice(i, i + 100), set: { deleted_at: new Date().toISOString() } } }) }
+  // permanent delete, for items already in Trash
+  const purge = (t: Table, ids: string[]) => { for (let i = 0; i < ids.length; i += 100) run({ t, kind: 'removeMany', id: '', row: { ids: ids.slice(i, i + 100) } }) }
+  const data = useMemo(() => visible(q.data ?? empty), [q.data])
+  const removeTasks = (ids: string[]) => trashMany('tasks', ids)
+  const wipe = () => removeTasks(data.tasks.map(t => t.id))
+  const wipeDone = () => removeTasks(data.tasks.filter(t => t.is_completed && !isRegular(t)).map(t => t.id))
+  const wipeData = () => { wipe(); trashMany('task_groups', data.task_groups.map(g => g.id)); trashMany('lists', data.lists.filter(l => !l.is_my_day).map(l => l.id)) }
+  const newTask = (row: Partial<Task>) => add('tasks', { group_id: null, is_important: false, is_completed: false, completed_at: null, due_date: null, due_time: null, reminder_at: null, my_day_date: null, repeat_rule: null, is_current: false, ...row })
+  // regular tasks: after their day, keep the completion as history and move to the next selected day
+  const roll = () => {
+  const d = qc.getQueryData<Data>(key)
+  if (!d) return
+  const { tasks, subtasks } = visible(d), today = iso()
+  tasks.filter(isRegular).forEach(t => {
+  const doneDay = t.is_completed && t.completed_at ? iso(new Date(t.completed_at)) : null
+  const days = taskDays(t, today), rule = t.repeat_rule!
+  if (t.is_completed ? !doneDay || doneDay >= today : !!t.due_date && t.due_date >= today && occurs(rule, days, t.due_date)) return
+  const subs = subtasks.filter(s => s.task_id === t.id)
+  let from = today
+  if (doneDay) {
+  const { created_at, updated_at, user_id, ...copy } = t as any
+  const id = dayId(t.id, doneDay)
+  add('tasks', { ...copy, ...(upgraded() && { done_dates: null }), id, repeat_rule: null, due_date: doneDay, my_day_date: null, reminder_at: null, is_current: false })
+  subs.forEach(s => add('subtasks', { id: dayId(s.id, doneDay), task_id: id, title: s.title, is_completed: s.is_completed, position: s.position }))
+  // ticked ahead of its day: skip that day
+  if (t.due_date && t.due_date >= today) { const after = new Date(`${t.due_date}T12:00`); after.setDate(after.getDate() + 1); from = iso(after) }
+  }
+  const fresh = !!doneDay || (!!t.due_date && t.due_date < today)
+  edit('tasks', t.id, { is_completed: false, completed_at: null, due_date: nextOn(rule, days, from), reminder_at: null,
+  ...(rule !== 'daily' && 'repeat_days' in t && !t.repeat_days?.length && { repeat_days: days }), ...(fresh && { progress_done: null, progress_total: null, is_current: false }), ...(doneDay && upgraded() && { done_dates: withDay(t.done_dates, doneDay) }) })
+  if (fresh) subs.filter(s => s.is_completed).forEach(s => edit('subtasks', s.id, { is_completed: false }))
+  })
+  }
+  useEffect(() => {
+  roll()
+  const t = setInterval(roll, 15000)
+  return () => clearInterval(t)
+  }, [q.data])
+  const toggle = (t: Task) => {
+  const done = !t.is_completed
+  if (done && t.skip_dates?.includes(iso())) edit('tasks', t.id, { skip_dates: t.skip_dates.filter(d => d !== iso()) })
+  const day = done ? iso() : t.completed_at ? iso(new Date(t.completed_at)) : null
+  edit('tasks', t.id, { is_completed: done, completed_at: done ? new Date().toISOString() : null, is_current: false, ...(done && t.repeat_rule === 'daily' && { due_date: iso() }),
+  // repeating tasks remember each day they were done, for streaks
+  ...(isRegular(t) && upgraded() && day && { done_dates: done ? withDay(t.done_dates, day) : (t.done_dates ?? []).filter(d => d !== day) }) })
+  }
+  return { upgraded: upgraded(), needsUpgrade: read<string>(SCHEMA, '') === '0', purge, data, all: q.data ?? empty, loaded: !!q.data, loading: q.isLoading, error: q.error as any, add, edit, remove, removeTasks, wipe, wipeDone, wipeData, newTask, toggle }
+}
+export type Store = ReturnType<typeof useData>

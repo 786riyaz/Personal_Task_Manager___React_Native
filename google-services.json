@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "820551073622",
+    "project_id": "personal-task-manager-786",
+    "storage_bucket": "personal-task-manager-786.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:820551073622:android:d36497ab81dbb15d8da0f7",
+        "android_client_info": {
+          "package_name": "com.tasks.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSUuLl-sHfIcSmbGkrOF4vvUDtyMCslvE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
