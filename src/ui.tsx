@@ -20,6 +20,8 @@ const paths: Record<string, string> = {
   plus: 'M12 5v14M5 12h14',
   grip: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
   check: 'M5 12l5 5 9-10',
+  external: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5',
+  phone: 'M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2',
   back: 'M15 5l-7 7 7 7',
   filter: 'M4 6h16M7 12h10M10 18h4',
   edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',

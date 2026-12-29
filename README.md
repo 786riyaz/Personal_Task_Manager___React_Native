@@ -14,7 +14,7 @@
 ![Supabase](https://img.shields.io/badge/Supabase-Backend-3FCF8E?logo=supabase&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-APK-3DDC84?logo=android&logoColor=white)
 
-[Web app](https://786riyaz.github.io/Personal_Task_Manager___React_JS/) · [Windows app](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS/releases/tag/v1.4.4)
+**Personal Task Manager on every platform:** [Web](https://786riyaz.github.io/Personal_Task_Manager___React_JS/) · [Windows](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS/releases/tag/v1.4.4) · [Android APK](https://github.com/786riyaz/Personal_Task_Manager___React_Native/releases/tag/v1.2.1)
 
 </div>
 
@@ -430,11 +430,13 @@ Android notifications offer **Mark complete**, **Snooze 10 min** and **Snooze 1 
 
 ## Related applications
 
+Every app has a **Get App** menu that links to the others. All of them use the same account and data.
+
 | Platform | Get it | Source |
 |---|---|---|
 | Web | [Open the app](https://786riyaz.github.io/Personal_Task_Manager___React_JS/) | [Repository](https://github.com/786riyaz/Personal_Task_Manager___React_JS) |
 | Windows | [Download v1.4.4](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS/releases/tag/v1.4.4) | [Repository](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS) |
-| Android | Built with EAS | [Repository](https://github.com/786riyaz/Personal_Task_Manager___React_Native) |
+| **Android** (this project) | [Download APK v1.2.1](https://github.com/786riyaz/Personal_Task_Manager___React_Native/releases/tag/v1.2.1) | [Repository](https://github.com/786riyaz/Personal_Task_Manager___React_Native) |
 
 ## Developer information
 

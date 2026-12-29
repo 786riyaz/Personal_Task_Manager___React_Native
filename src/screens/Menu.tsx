@@ -1,18 +1,20 @@
 // "Browse" tab
 import { useState } from 'react'
-import { View } from 'react-native'
+import { Alert, Linking, View } from 'react-native'
+import { APPS } from '../apps'
 import { Store } from '../data'
 import { DragArea, Drop, Handle } from '../drag'
 import { AppBar, Chip, Group, Item, Touch } from '../kit'
 import { isRegular, List } from '../lib'
 import { Logo } from '../Logo'
 import { hue, useTheme } from '../theme'
-import { Btn, Icon, Txt } from '../ui'
+import { Btn, Icon, Sheet, Txt } from '../ui'
 
 type Props = { store: Store; go: (v: string) => void; newList: () => void }
 export function Menu({ store, go, newList }: Props) {
   const { c } = useTheme()
   const [editing, setEditing] = useState(false)
+  const [getApp, setGetApp] = useState(false)
   const { lists, tasks } = store.data
   const others = lists.filter(l => !l.is_my_day)
   const open = tasks.filter(t => !t.is_completed)
@@ -64,9 +66,15 @@ export function Menu({ store, go, newList }: Props) {
         {!others.length && <Btn kind="primary" title="Add default lists" onPress={() => ['Work', 'Personal', 'Grocery', 'Learning', 'Entertainment'].forEach((name, i) => store.add('lists', { name, position: i }))} />}
         <Group>
           <Item icon="trash" title="Trash" onPress={() => go('trash')} />
-          <Item icon="settings" title="Settings" onPress={() => go('settings')} last />
+          <Item icon="settings" title="Settings" onPress={() => go('settings')} />
+          <Item icon="phone" title="Get App" detail="Web, Windows and Android" onPress={() => setGetApp(true)} last />
         </Group>
       </DragArea>
+      {getApp && (
+        <Sheet title="Get App" close={() => setGetApp(false)}>
+          <View>{APPS.map(a => <Item key={a.name} icon="external" color={c.brand} title={a.name} onPress={() => { setGetApp(false); Linking.openURL(a.url).catch(() => Alert.alert('Personal Task Manager', 'Could not open ' + a.url)) }} last />)}</View>
+        </Sheet>
+      )}
     </View>
   )
 }
