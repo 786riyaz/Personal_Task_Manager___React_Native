@@ -14,7 +14,7 @@
 ![Supabase](https://img.shields.io/badge/Supabase-Backend-3FCF8E?logo=supabase&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-APK-3DDC84?logo=android&logoColor=white)
 
-**Personal Task Manager on every platform:** [Web](https://786riyaz.github.io/Personal_Task_Manager___React_JS/) · [Windows](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS/releases/tag/v1.4.4) · [Android APK](https://github.com/786riyaz/Personal_Task_Manager___React_Native/releases/tag/v1.2.1)
+**Personal Task Manager on every platform:** [Web](https://786riyaz.github.io/Personal_Task_Manager___React_JS/) · [Windows](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS/releases/latest) · [Android APK](https://github.com/786riyaz/Personal_Task_Manager___React_Native/releases/latest)
 
 </div>
 
@@ -435,8 +435,8 @@ Every app has a **Get App** menu that links to the others. All of them use the s
 | Platform | Get it | Source |
 |---|---|---|
 | Web | [Open the app](https://786riyaz.github.io/Personal_Task_Manager___React_JS/) | [Repository](https://github.com/786riyaz/Personal_Task_Manager___React_JS) |
-| Windows | [Download v1.4.4](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS/releases/tag/v1.4.4) | [Repository](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS) |
-| **Android** (this project) | [Download APK v1.2.1](https://github.com/786riyaz/Personal_Task_Manager___React_Native/releases/tag/v1.2.1) | [Repository](https://github.com/786riyaz/Personal_Task_Manager___React_Native) |
+| Windows | [Download latest installer](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS/releases/latest) | [Repository](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS) |
+| **Android** (this project) | [Download latest APK](https://github.com/786riyaz/Personal_Task_Manager___React_Native/releases/latest) | [Repository](https://github.com/786riyaz/Personal_Task_Manager___React_Native) |
 
 ## Developer information
 
@@ -444,10 +444,14 @@ Every app has a **Get App** menu that links to the others. All of them use the s
 
 ## In-app updates
 
-The installed Android app checks the latest GitHub release at start and offers to install a newer APK. **Settings > Check for updates** does the same on demand. Android asks you to confirm each installation.
+The installed Android app checks the latest GitHub release when it opens and offers to install a newer APK. **Settings > Check for updates** does the same on demand and shows the installed version. Android asks you to confirm each installation, and the first time asks you to allow installs from this app.
 
-To publish an update:
+A device running a version without the updater needs one manual install of the latest APK. Later versions arrive through the app.
 
-1. Raise `version` in `app.config.js`.
-2. Run `npx eas-cli build -p android --profile preview` and download the APK.
-3. Create a GitHub release tagged `v<version>` and attach the APK.
+### Publishing an update
+
+1. Raise `version` in `app.config.js`, for example to `1.3.2`.
+2. Commit, then run `npx eas-cli build -p android --profile preview` and download the new APK.
+3. Create a GitHub release tagged with the same number (`v1.3.2`), attach the APK and publish it as **Latest** (not a draft or pre-release).
+
+The tag must match `version`: the app compares the two to decide whether an update exists. Keep using the same EAS keystore, so Android accepts the new APK over the installed one.

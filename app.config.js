@@ -8,7 +8,7 @@ module.exports = {
     name: 'Personal Task Manager',
     slug: 'tasks-mobile',
     owner: 'riyazkhan786',
-    version: '1.3.0', // raise for every release, and tag it v<version>
+    version: '1.3.1', // raise for every release, and tag it v<version>
     scheme: 'taskmanager',
     orientation: 'portrait',
     icon: './assets/icon.png',
