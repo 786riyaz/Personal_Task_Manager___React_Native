@@ -441,3 +441,13 @@ Every app has a **Get App** menu that links to the others. All of them use the s
 ## Developer information
 
 **Riyaz Pathan** · [github.com/786riyaz](https://github.com/786riyaz)
+
+## In-app updates
+
+The installed Android app checks the latest GitHub release at start and offers to install a newer APK. **Settings > Check for updates** does the same on demand. Android asks you to confirm each installation.
+
+To publish an update:
+
+1. Raise `version` in `app.config.js`.
+2. Run `npx eas-cli build -p android --profile preview` and download the APK.
+3. Create a GitHub release tagged `v<version>` and attach the APK.

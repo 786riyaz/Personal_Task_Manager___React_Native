@@ -12,6 +12,7 @@ import { clearReminders } from './src/reminders'
 import { Login, NewPassword } from './src/screens/Login'
 import Main from './src/screens/Main'
 import { ThemeProvider, useTheme } from './src/theme'
+import { UpdatePrompt } from './src/UpdatePrompt'
 import { Dialogs, Txt } from './src/ui'
 
 const qc = new QueryClient()
@@ -63,6 +64,7 @@ function Root() {
       <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
       <SafeAreaView style={{ flex: 1 }} edges={['top', 'left', 'right']}>{screen}</SafeAreaView>
       <Dialogs />
+      <UpdatePrompt />
     </View>
   )
 }

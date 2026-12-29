@@ -10,6 +10,8 @@ import { notifyPrefs, saveNotifyPrefs } from '../prefs'
 import { savePrefs, signOut } from '../push'
 import { notify, permission, requestPermission } from '../reminders'
 import { useTheme } from '../theme'
+import { version } from '../update'
+import { checkForUpdates } from '../UpdatePrompt'
 import { ask, Btn, TimeField, Txt } from '../ui'
 import { ActionSheet, Chip, ChipRow, Group, Item, Toggle } from '../kit'
 import { cap, Wrap } from './Fields'
@@ -167,6 +169,7 @@ export function Settings({ store, uid, home }: { store: Store; uid: string; home
         <Item danger icon="trash" title="Delete all tasks" onPress={() => wipeAfter('Type DELETE to remove every task in all lists', store.wipe)} />
         <Item danger icon="trash" title="Delete all data" onPress={() => wipeAfter('Type DELETE to remove all tasks, groups and lists', store.wipeData)} last />
       </Group>
+      <Group title="About"><Item icon="daily" title="Check for updates" detail={`Version ${version}`} onPress={checkForUpdates} last /></Group>
       <Group title="Account"><Item icon="back" title="Log out" onPress={() => { signOut() }} last /></Group>
     </View>
   )

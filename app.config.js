@@ -8,7 +8,7 @@ module.exports = {
     name: 'Personal Task Manager',
     slug: 'tasks-mobile',
     owner: 'riyazkhan786',
-    version: '1.0.0',
+    version: '1.3.0', // raise for every release, and tag it v<version>
     scheme: 'taskmanager',
     orientation: 'portrait',
     icon: './assets/icon.png',
@@ -18,7 +18,8 @@ module.exports = {
       googleServicesFile: firebase,
       adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', monochromeImage: './assets/monochrome-icon.png', backgroundColor: '#0f171c' },
       // without these, Android 12+ may deliver reminders late
-      permissions: ['android.permission.USE_EXACT_ALARM', 'android.permission.SCHEDULE_EXACT_ALARM'],
+      permissions: ['android.permission.USE_EXACT_ALARM', 'android.permission.SCHEDULE_EXACT_ALARM',
+        'android.permission.REQUEST_INSTALL_PACKAGES'], // for in-app updates
     },
     plugins: [
       ['expo-notifications', { icon: './assets/notification-icon.png', color: '#4fd1c5' }],
