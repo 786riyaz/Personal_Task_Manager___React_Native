@@ -14,7 +14,7 @@
 ![Supabase](https://img.shields.io/badge/Supabase-Backend-3FCF8E?logo=supabase&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-APK-3DDC84?logo=android&logoColor=white)
 
-**Personal Task Manager on every platform:** [Web](https://786riyaz.github.io/Personal_Task_Manager___React_JS/) · [Windows](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS/releases/latest) · [Android APK](https://github.com/786riyaz/Personal_Task_Manager___React_Native/releases/latest)
+### [Download the latest APK](https://github.com/786riyaz/Personal_Task_Manager___React_Native/releases/latest) · [Web app](https://786riyaz.github.io/Personal_Task_Manager___React_JS/) · [Windows app](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS/releases/latest)
 
 </div>
 
@@ -24,6 +24,7 @@
 
 - [Project introduction](#project-introduction)
 - [Project overview](#project-overview)
+- [Screenshots](#screenshots)
 - [Key features](#key-features)
 - [Quick-add syntax](#quick-add-syntax)
 - [Technology stack](#technology-stack)
@@ -56,6 +57,73 @@ Personal Task Manager for Android is a touch-first task and habit planner that s
 ## Project overview
 
 The app is built with React Native and Expo on a Supabase backend. It is designed around phone patterns: bottom tabs, a floating add button, swipe gestures, action sheets and push notifications with buttons.
+
+## Screenshots
+
+### Getting started
+
+<table>
+<tr>
+<td align="center" valign="top" width="33%"><img src="00_UT/01-app-icon.jpg" alt="App icon" width="100%"><br><sub>App icon</sub></td>
+<td align="center" valign="top" width="33%"><img src="00_UT/02-sign-in.jpg" alt="Sign in" width="100%"><br><sub>Sign in</sub></td>
+<td align="center" valign="top" width="33%"><img src="00_UT/03-notification-reminder.jpg" alt="Reminder notification" width="100%"><br><sub>Reminder notification</sub></td>
+</tr>
+</table>
+
+### Planning your day
+
+<table>
+<tr>
+<td align="center" valign="top" width="25%"><img src="00_UT/04-my-day.jpg" alt="My Day" width="100%"><br><sub>My Day</sub></td>
+<td align="center" valign="top" width="25%"><img src="00_UT/05-regular-tasks.jpg" alt="Regular tasks" width="100%"><br><sub>Regular tasks</sub></td>
+<td align="center" valign="top" width="25%"><img src="00_UT/06-planned.jpg" alt="Planned" width="100%"><br><sub>Planned</sub></td>
+<td align="center" valign="top" width="25%"><img src="00_UT/07-important.jpg" alt="Important" width="100%"><br><sub>Important</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="25%"><img src="00_UT/08-calendar-month.jpg" alt="Month" width="100%"><br><sub>Month</sub></td>
+<td align="center" valign="top" width="25%"><img src="00_UT/09-calendar-week.jpg" alt="Week" width="100%"><br><sub>Week</sub></td>
+<td align="center" valign="top" width="25%"><img src="00_UT/10-search.jpg" alt="Search" width="100%"><br><sub>Search</sub></td>
+<td align="center" valign="top" width="25%"><img src="00_UT/11-filter.jpg" alt="Filter" width="100%"><br><sub>Filter</sub></td>
+</tr>
+</table>
+
+### Creating and editing tasks
+
+<table>
+<tr>
+<td align="center" valign="top" width="25%"><img src="00_UT/12-new-task-schedule.jpg" alt="New task: schedule" width="100%"><br><sub>New task: schedule</sub></td>
+<td align="center" valign="top" width="25%"><img src="00_UT/13-new-task-details.jpg" alt="New task: details" width="100%"><br><sub>New task: details</sub></td>
+<td align="center" valign="top" width="25%"><img src="00_UT/14-edit-task-schedule.jpg" alt="Edit task: schedule" width="100%"><br><sub>Edit task: schedule</sub></td>
+<td align="center" valign="top" width="25%"><img src="00_UT/15-edit-task-subtasks.jpg" alt="Edit task: subtasks" width="100%"><br><sub>Edit task: subtasks</sub></td>
+</tr>
+</table>
+
+### Lists and organisation
+
+<table>
+<tr>
+<td align="center" valign="top" width="25%"><img src="00_UT/16-browse.jpg" alt="Browse" width="100%"><br><sub>Browse</sub></td>
+<td align="center" valign="top" width="25%"><img src="00_UT/17-reorder-lists.jpg" alt="Reorder lists" width="100%"><br><sub>Reorder lists</sub></td>
+<td align="center" valign="top" width="25%"><img src="00_UT/18-list-groups-subtasks.jpg" alt="Groups and subtasks" width="100%"><br><sub>Groups and subtasks</sub></td>
+<td align="center" valign="top" width="25%"><img src="00_UT/19-more-options.jpg" alt="More options" width="100%"><br><sub>More options</sub></td>
+</tr>
+</table>
+
+### Insights, settings and more
+
+<table>
+<tr>
+<td align="center" valign="top" width="33%"><img src="00_UT/20-weekly-report.jpg" alt="Weekly report" width="100%"><br><sub>Weekly report</sub></td>
+<td align="center" valign="top" width="33%"><img src="00_UT/21-streaks-and-history.jpg" alt="Streaks and history" width="100%"><br><sub>Streaks and history</sub></td>
+<td align="center" valign="top" width="33%"><img src="00_UT/22-trash.jpg" alt="Trash" width="100%"><br><sub>Trash</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><img src="00_UT/23-settings-dark.jpg" alt="Settings (dark)" width="100%"><br><sub>Settings (dark)</sub></td>
+<td align="center" valign="top" width="33%"><img src="00_UT/24-settings-light.jpg" alt="Settings (light)" width="100%"><br><sub>Settings (light)</sub></td>
+<td align="center" valign="top" width="33%"><img src="00_UT/25-get-app.jpg" alt="Get App" width="100%"><br><sub>Get App</sub></td>
+</tr>
+</table>
+
 
 ## Key features
 
@@ -106,7 +174,7 @@ The app is built with React Native and Expo on a Supabase backend. It is designe
 | Swipe on the calendar | Previous or next week or month |
 | Bottom tabs | My Day, Regular, Planned, Calendar, Browse |
 
-The app also provides notification buttons, a focus timer, dark and light themes and two columns on wide screens.
+The app also provides notification buttons, a focus timer, dark and light themes, two columns on wide screens, **Get App** links and in-app updates.
 
 ## Quick-add syntax
 
@@ -380,7 +448,19 @@ npx eas-cli env:push --environment preview --path .env
 npx eas-cli build -p android --profile preview
 ```
 
-The `preview` profile produces an installable APK for internal distribution.
+The `preview` profile produces an installable APK for internal distribution, and raises the Android version code on every build.
+
+### In-app updates
+
+The installed app checks the latest GitHub release when it opens and offers to install a newer APK. **Settings > Check for updates** does the same on demand and shows the installed version. Android asks you to confirm each installation, and the first time asks you to allow installs from this app.
+
+To publish an update:
+
+1. Raise `version` in `app.config.js`.
+2. Commit, build with EAS and download the new APK.
+3. Create a GitHub release tagged `v<version>`, attach the APK and publish it as **Latest**.
+
+The tag must match `version`, and every build must use the same EAS keystore.
 
 ## Testing and code quality
 
@@ -436,22 +516,8 @@ Every app has a **Get App** menu that links to the others. All of them use the s
 |---|---|---|
 | Web | [Open the app](https://786riyaz.github.io/Personal_Task_Manager___React_JS/) | [Repository](https://github.com/786riyaz/Personal_Task_Manager___React_JS) |
 | Windows | [Download latest installer](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS/releases/latest) | [Repository](https://github.com/786riyaz/Personal_Task_Manager___ElectronJS) |
-| **Android** (this project) | [Download latest APK](https://github.com/786riyaz/Personal_Task_Manager___React_Native/releases/latest) | [Repository](https://github.com/786riyaz/Personal_Task_Manager___React_Native) |
+| Android | [Download latest APK](https://github.com/786riyaz/Personal_Task_Manager___React_Native/releases/latest) | [Repository](https://github.com/786riyaz/Personal_Task_Manager___React_Native) |
 
 ## Developer information
 
 **Riyaz Pathan** · [github.com/786riyaz](https://github.com/786riyaz)
-
-## In-app updates
-
-The installed Android app checks the latest GitHub release when it opens and offers to install a newer APK. **Settings > Check for updates** does the same on demand and shows the installed version. Android asks you to confirm each installation, and the first time asks you to allow installs from this app.
-
-A device running a version without the updater needs one manual install of the latest APK. Later versions arrive through the app.
-
-### Publishing an update
-
-1. Raise `version` in `app.config.js`, for example to `1.3.2`.
-2. Commit, then run `npx eas-cli build -p android --profile preview` and download the new APK.
-3. Create a GitHub release tagged with the same number (`v1.3.2`), attach the APK and publish it as **Latest** (not a draft or pre-release).
-
-The tag must match `version`: the app compares the two to decide whether an update exists. Keep using the same EAS keystore, so Android accepts the new APK over the installed one.
